@@ -1,3 +1,5 @@
+name: mckenzie-tree
+
 services:
   wordpress:
     image: wordpress:6.7-apache
