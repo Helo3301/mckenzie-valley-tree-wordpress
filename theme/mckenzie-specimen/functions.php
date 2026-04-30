@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_theme_file_path( 'inc/block-styles.php' );
+
 /**
  * Enqueue the theme stylesheet on the front end.
  * The block editor pulls styles from theme.json automatically; the
