@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_theme_file_path( 'inc/block-styles.php' );
+require_once get_theme_file_path( 'inc/block-patterns.php' );
 
 /**
  * Enqueue the theme stylesheet on the front end.
