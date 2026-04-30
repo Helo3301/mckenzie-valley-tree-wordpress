@@ -46,3 +46,20 @@ wp-config.php
 # Note: If you wish to whitelist themes,
 # uncomment the next line
 #/wp-content/themes
+
+# --- Project-specific ---
+
+# Local environment overrides (use .env.example as template)
+.env
+
+# Editor + OS cruft
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# Docker volumes are named volumes, not bind mounts — should never appear here,
+# but ignored defensively in case of mistakes
+wp_data/
+db_data/
