@@ -1,0 +1,44 @@
+services:
+  wordpress:
+    image: wordpress:6.7-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WP_PORT:-8001}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-mckenzie}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-local-dev-only}
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-mckenzie_wp}
+      WORDPRESS_DEBUG: 1
+    volumes:
+      - wp_data:/var/www/html
+      - ./theme/mckenzie-specimen:/var/www/html/wp-content/themes/mckenzie-specimen
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/wp-login.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  db:
+    image: mariadb:11
+    environment:
+      MYSQL_DATABASE: ${WORDPRESS_DB_NAME:-mckenzie_wp}
+      MYSQL_USER: ${WORDPRESS_DB_USER:-mckenzie}
+      MYSQL_PASSWORD: ${WORDPRESS_DB_PASSWORD:-local-dev-only}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-dev-only-root}
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  wp_data:
+  db_data:
