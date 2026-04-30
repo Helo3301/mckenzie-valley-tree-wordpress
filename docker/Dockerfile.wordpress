@@ -1,0 +1,38 @@
+# Mckenzie Valley Tree Service — local-dev WordPress image.
+#
+# Extends the upstream WordPress 6.7 + Apache image with the Apache
+# configuration WordPress needs for pretty permalinks: mod_rewrite
+# enabled, AllowOverride All on the document root, and a starter
+# .htaccess. Baking this into the image means the configuration
+# survives container recreates (e.g. switching between worktrees).
+
+FROM wordpress:6.7-apache
+
+# Enable mod_rewrite (required for pretty permalinks)
+RUN a2enmod rewrite
+
+# Allow .htaccess overrides on the document root
+RUN printf '<Directory /var/www/html>\n    AllowOverride All\n</Directory>\n' \
+    > /etc/apache2/conf-available/wp-rewrite.conf \
+    && a2enconf wp-rewrite
+
+# Suppress the "Could not reliably determine server's FQDN" notice
+RUN printf 'ServerName localhost\n' >> /etc/apache2/apache2.conf
+
+# Seed a default WordPress .htaccess so pretty permalinks work on
+# first boot before WordPress has had a chance to write its own.
+# WordPress will safely regenerate this file when permalinks are
+# updated through the admin UI or via wp-cli.
+COPY <<'EOF' /usr/src/wordpress/.htaccess
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
+EOF
