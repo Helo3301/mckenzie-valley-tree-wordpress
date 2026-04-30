@@ -7,12 +7,180 @@
     "layout": {
       "contentSize": "720px",
       "wideSize": "1280px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "custom": false,
+      "customGradient": false,
+      "palette": [
+        { "name": "Forest",       "slug": "forest",       "color": "#1f3329" },
+        { "name": "Forest Deep",  "slug": "forest-deep",  "color": "#15241c" },
+        { "name": "Forest Moss",  "slug": "forest-moss",  "color": "#3d4f3a" },
+        { "name": "Oxblood",      "slug": "oxblood",      "color": "#7a2e1f" },
+        { "name": "Bone",         "slug": "bone",         "color": "#f4ede2" },
+        { "name": "Bone Grain",   "slug": "bone-grain",   "color": "#ece4d6" },
+        { "name": "Charcoal",     "slug": "charcoal",     "color": "#1a1a1a" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Roboto Slab\", Georgia, serif",
+          "name": "Roboto Slab",
+          "slug": "display",
+          "fontFace": [
+            {
+              "fontFamily": "Roboto Slab",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/roboto-slab-v36-latin-700.woff2"]
+            },
+            {
+              "fontFamily": "Roboto Slab",
+              "fontWeight": "800",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/roboto-slab-v36-latin-800.woff2"]
+            }
+          ]
+        },
+        {
+          "fontFamily": "\"Source Sans 3\", -apple-system, system-ui, sans-serif",
+          "name": "Source Sans 3",
+          "slug": "body",
+          "fontFace": [
+            {
+              "fontFamily": "Source Sans 3",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/source-sans-3-v19-latin-regular.woff2"]
+            },
+            {
+              "fontFamily": "Source Sans 3",
+              "fontWeight": "600",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/source-sans-3-v19-latin-600.woff2"]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "name": "Display XL", "slug": "display-xl", "size": "120px", "fluid": { "min": "56px", "max": "120px" } },
+        { "name": "Display L",  "slug": "display-l",  "size": "72px",  "fluid": { "min": "40px", "max": "72px" } },
+        { "name": "Display M",  "slug": "display-m",  "size": "48px",  "fluid": { "min": "28px", "max": "48px" } },
+        { "name": "Display S",  "slug": "display-s",  "size": "32px",  "fluid": { "min": "22px", "max": "32px" } },
+        { "name": "Body L",     "slug": "body-l",     "size": "19px",  "fluid": false },
+        { "name": "Body M",     "slug": "body-m",     "size": "17px",  "fluid": false },
+        { "name": "Body S",     "slug": "body-s",     "size": "15px",  "fluid": false },
+        { "name": "Meta",       "slug": "meta",       "size": "13px",  "fluid": false }
+      ]
+    },
+    "spacing": {
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        { "name": "XS",  "slug": "xs",   "size": "8px" },
+        { "name": "S",   "slug": "s",    "size": "16px" },
+        { "name": "M",   "slug": "m",    "size": "32px" },
+        { "name": "L",   "slug": "l",    "size": "64px" },
+        { "name": "XL",  "slug": "xl",   "size": "128px" },
+        { "name": "2XL", "slug": "2xl",  "size": "192px" }
+      ],
+      "units": ["px", "em", "rem", "vh", "vw", "%"]
+    },
+    "custom": {
+      "tracking": {
+        "tight":   "-0.02em",
+        "normal":  "0em",
+        "wide":    "0.04em",
+        "widest":  "0.12em"
+      },
+      "leading": {
+        "tight":   "0.95",
+        "snug":    "1.05",
+        "normal":  "1.4",
+        "loose":   "1.65"
+      },
+      "grain": {
+        "opacity": "0.06"
+      }
     }
   },
   "styles": {
     "color": {
-      "background": "#f4ede2",
-      "text": "#1a1a1a"
+      "background": "var(--wp--preset--color--bone)",
+      "text": "var(--wp--preset--color--charcoal)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)",
+      "fontSize": "var(--wp--preset--font-size--body-m)",
+      "lineHeight": "1.6"
+    },
+    "spacing": {
+      "blockGap": "var(--wp--preset--spacing--m)",
+      "padding": {
+        "top":    "0",
+        "bottom": "0",
+        "left":   "var(--wp--preset--spacing--m)",
+        "right":  "var(--wp--preset--spacing--m)"
+      }
+    },
+    "elements": {
+      "h1": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--display)",
+          "fontWeight": "800",
+          "fontSize":   "var(--wp--preset--font-size--display-xl)",
+          "lineHeight": "0.95",
+          "letterSpacing": "-0.02em",
+          "textTransform": "lowercase"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--display)",
+          "fontWeight": "700",
+          "fontSize":   "var(--wp--preset--font-size--display-l)",
+          "lineHeight": "1.0",
+          "textTransform": "lowercase"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--display)",
+          "fontWeight": "700",
+          "fontSize":   "var(--wp--preset--font-size--display-m)",
+          "lineHeight": "1.05",
+          "textTransform": "lowercase"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--display)",
+          "fontWeight": "700",
+          "fontSize":   "var(--wp--preset--font-size--display-s)",
+          "lineHeight": "1.1",
+          "textTransform": "lowercase"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--oxblood)"
+        },
+        ":hover": {
+          "color": { "text": "var(--wp--preset--color--forest-deep)" }
+        }
+      }
     }
-  }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
 }

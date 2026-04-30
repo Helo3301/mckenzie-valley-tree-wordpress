@@ -4,7 +4,7 @@ Theme URI: https://github.com/Helo3301/mckenzie-valley-tree-wordpress
 Author: Tim Allen / Hestia's Creations
 Author URI: https://hestiascreations.com
 Description: Custom Gutenberg block theme for McKenzie Valley Tree Service. Muddy Boots Specimen aesthetic — near-monochrome forest green with oxblood accent, paper-grain texture, lowercase slab-serif typography, and a unified hand-printed photo treatment.
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0
@@ -13,3 +13,52 @@ License URI: https://github.com/Helo3301/mckenzie-valley-tree-wordpress
 Text Domain: mckenzie-specimen
 Tags: full-site-editing, block-theme, one-column, custom-colors, custom-typography
 */
+
+/* =================================================================
+ * GLOBAL RULES
+ * Most styling lives in theme.json. This file holds rules that
+ * theme.json can't express cleanly: font smoothing, the paper-grain
+ * texture overlay, and a handful of utility selectors.
+ * ================================================================= */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Paper grain overlay — applied to the entire viewport via a fixed
+ * pseudo-element. Pointer-events disabled so it doesn't block clicks.
+ * SVG fractalNoise renders an organic stippled texture; multiply
+ * blend mode darkens bone areas slightly without affecting darks. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--wp--custom--grain--opacity, 0.06);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+}
+
+/* Make sure WP block content sits above the grain overlay */
+.wp-site-blocks,
+.entry-content,
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* Lowercase headings — h1-h4 are handled by theme.json elements,
+ * but enforcing it here belts-and-braces against block-level overrides. */
+:where(h1, h2, h3, h4) {
+  text-transform: lowercase;
+}
+
+/* Editorial measure for prose */
+:where(p, li) {
+  max-width: 65ch;
+}
+
