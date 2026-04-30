@@ -1,0 +1,85 @@
+Photography Credits
+===================
+
+All photos sourced from Unsplash under the Unsplash License
+(https://unsplash.com/license — free for commercial and non-commercial use,
+attribution appreciated but not required).
+
+Attribution provided here in good faith.
+
+----
+
+01-hero-canopy.jpg
+  "Worm's eye view of green trees during daytime"
+  Photographer: Pavł Polø
+  https://unsplash.com/photos/W7-cJPkAIV8
+
+02-removal-orange-vest.jpg
+  "Man in orange safety vest working on a tree"
+  Photographer: Scott Precious
+  https://unsplash.com/photos/ChgvIm7GtzU
+
+03-removal-arborist-rope.jpg
+  "An arborist working in a tree"
+  Photographer: Jimmy Nilsson Masth
+  https://unsplash.com/photos/ka9CiTCVrD8
+
+04-pruning-climber-branch.jpg
+  "A man in a helmet sitting on a tree branch"
+  Photographer: Paula Morin
+  https://unsplash.com/photos/2gMF-wL6L6A
+
+05-storm-fallen-fence.jpg
+  "A large tree that has fallen over a fence"
+  Photographer: John Cameron
+  https://unsplash.com/photos/EVhuJCqYLxM
+
+06-mossy-fallen-log.jpg
+  "Fallen tree with mossy branches in a forest"
+  Photographer: Tanya Barrow
+  https://unsplash.com/photos/Wd-Ez1wK_cU
+
+07-stump-grinder.jpg
+  "A worker operates a tree stump grinder"
+  Photographer: Zack Masters
+  https://unsplash.com/photos/fhLeC-CUOUg
+
+08-storm-cleanup-chainsaw.jpg
+  "Worker with chainsaw clearing fallen tree branches"
+  Photographer: Raymond Yeung
+  https://unsplash.com/photos/_GYJEaSNHao
+
+09-chainsaw-on-logs.jpg
+  "A chainsaw sitting on top of a pile of logs"
+  Photographer: Lincoln Holley
+  https://unsplash.com/photos/8WZojmFpiVk
+
+10-climbing-gear-ropes.jpg
+  "Climbing gear and ropes hanging on a tree"
+  Photographer: Pavitra Baxi
+  https://unsplash.com/photos/NRDyUKFG_Os
+
+11-wood-chipper.jpg
+  "Tree chipper processing a large evergreen tree on street"
+  Photographer: Daniel Miksha
+  https://unsplash.com/photos/iPKoGMksfAE
+
+12-owner-portrait.jpg
+  "Man holding chainsaw and standing on wood log"
+  Photographer: Abby Savage
+  https://unsplash.com/photos/fqsT_W5JwSc
+
+----
+
+Subject coverage map (per spec PhotographyTreatment.subject_matter):
+
+  Hero / canopy ........... 01
+  Tree removal ............ 02, 03
+  Pruning ................. 04
+  Hazardous limb removal .. 05, 06
+  Stump grinding .......... 07
+  Storm cleanup ........... 08
+  Equipment ............... 09 (chainsaw), 10 (rigging), 11 (chip truck)
+  Owner portrait .......... 12
+
+Total: 12 photos covering all 8 subject categories.
