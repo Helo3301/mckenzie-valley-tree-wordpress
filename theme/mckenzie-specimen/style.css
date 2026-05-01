@@ -4,7 +4,7 @@ Theme URI: https://github.com/Helo3301/mckenzie-valley-tree-wordpress
 Author: Tim Allen / Hestia's Creations
 Author URI: https://hestiascreations.com
 Description: Custom Gutenberg block theme for McKenzie Valley Tree Service. Muddy Boots Specimen aesthetic — near-monochrome forest green with oxblood accent, paper-grain texture, lowercase slab-serif typography, and a unified hand-printed photo treatment.
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0
@@ -124,6 +124,20 @@ main {
 .wp-block-cover.is-style-specimen > :not(.wp-block-cover__image-background):not(.wp-block-cover__background) {
   position: relative;
   z-index: 3;
+}
+
+/* Services-strip crop — narrow letterbox aspect for the home services
+ * bands (per V3 mockup). Crops the photo to a thin horizontal strip so
+ * five bands stack as a tight specimen sheet. */
+.wp-block-image.services-strip {
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  width: 100%;
+}
+.wp-block-image.services-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* The figure caption stays clear of the treatment */
