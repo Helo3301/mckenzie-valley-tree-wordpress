@@ -16,8 +16,8 @@
 
   <!-- wp:group {"layout":{"type":"default"}} -->
   <div class="wp-block-group">
-    <!-- wp:heading {"level":3,"fontSize":"display-s","style":{"typography":{"textTransform":"lowercase","lineHeight":"1.05"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|xs"}}}} -->
-    <h3 class="wp-block-heading has-display-s-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--xs);text-transform:lowercase;line-height:1.05">keep yourself and your property safe</h3>
+    <!-- wp:heading {"level":3,"fontSize":"display-s","style":{"typography":{"lineHeight":"1.05"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|xs"}}}} -->
+    <h3 class="wp-block-heading has-display-s-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--xs);line-height:1.05">Keep Yourself and Your Property Safe</h3>
     <!-- /wp:heading -->
     <!-- wp:paragraph {"fontSize":"body-m","style":{"spacing":{"margin":{"top":"0"}}}} -->
     <p class="has-body-m-font-size" style="margin-top:0">Stay clear of damaged trees and downed lines. Treat them as live and dangerous until we say otherwise.</p>

@@ -3,8 +3,8 @@ Theme Name: Mckenzie Specimen
 Theme URI: https://github.com/Helo3301/mckenzie-valley-tree-wordpress
 Author: Tim Allen / Hestia's Creations
 Author URI: https://hestiascreations.com
-Description: Custom Gutenberg block theme for McKenzie Valley Tree Service. Muddy Boots Specimen aesthetic — near-monochrome forest green with oxblood accent, paper-grain texture, lowercase slab-serif typography, and a unified hand-printed photo treatment.
-Version: 0.7.0
+Description: Custom Gutenberg block theme for McKenzie Valley Tree Service. Forest-green and oxblood palette, paper-grain texture, slab-serif typography, unified hand-printed photo treatment. Responsive 375px-1440px+.
+Version: 0.8.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0
@@ -51,11 +51,6 @@ main {
   z-index: 2;
 }
 
-/* Lowercase headings — h1-h4 are handled by theme.json elements,
- * but enforcing it here belts-and-braces against block-level overrides. */
-:where(h1, h2, h3, h4) {
-  text-transform: lowercase;
-}
 
 /* Editorial measure for prose */
 :where(p, li) {
@@ -180,6 +175,117 @@ a[href^="tel:"]:hover {
 .has-forest-deep-background-color a,
 .has-forest-deep-background-color a:hover {
   color: var(--wp--preset--color--bone);
+}
+
+/* =================================================================
+ * SITE HEADER — RESPONSIVE
+ * Same horizontal layout (brand + nav + phone) holds together from
+ * 1440px down to small viewports via clamp() type scaling and
+ * flex-wrap. The brand name is the dominant element at every size.
+ * ================================================================= */
+
+.site-header__row {
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+}
+
+.site-header__brand {
+  align-items: center;
+  gap: var(--wp--preset--spacing--s);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-header__glyph {
+  font-size: clamp(20px, 2.6vw, 30px);
+}
+
+.site-header__name {
+  /* Brand name: prominent at every viewport, single line. */
+  font-size: clamp(18px, 2.4vw, 30px);
+  white-space: nowrap;
+}
+
+.site-header__meta {
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+}
+
+.site-header__nav {
+  font-size: clamp(11px, 1vw, 13px);
+}
+
+.site-header__phone {
+  font-size: clamp(16px, 2vw, 26px);
+  white-space: nowrap;
+}
+
+/* Below 720px the nav row wraps below the brand row; brand stays
+ * prominent at the top, nav + phone slide underneath. The site-header
+ * group's flex-wrap:wrap (set in the part) handles the line break. */
+@media (max-width: 720px) {
+  .site-header__name {
+    font-size: clamp(20px, 5vw, 26px);
+  }
+  .site-header__meta {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--wp--preset--spacing--s);
+  }
+  .site-header__nav {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* =================================================================
+ * RESPONSIVE BREAKPOINTS — page sections
+ * WordPress wp:columns stacks below 600px by default. These rules
+ * tighten layouts at intermediate widths so wide grids don't crush
+ * text into 2-character columns before the 600px stack kicks in.
+ * ================================================================= */
+
+@media (max-width: 1024px) {
+  /* Service-band 55/45 splits keep the photo-right rhythm but ease
+   * blockGap so text doesn't collide with the strip. */
+  .wp-block-columns.are-vertically-aligned-center > .wp-block-column {
+    flex-basis: auto !important;
+  }
+  /* Service-detail 3-col -> 2-col + pull-quote moves below content */
+  .wp-block-column[style*="flex-basis:50%"],
+  .wp-block-column[style*="flex-basis:28%"],
+  .wp-block-column[style*="flex-basis:22%"] {
+    flex-basis: 100% !important;
+  }
+}
+
+@media (max-width: 781px) {
+  /* WP's default columns breakpoint is 781px — make sure photo strips
+   * keep their letterbox crop when stacked, not pillar-box at 100% */
+  .wp-block-image.services-strip,
+  .wp-block-image.equipment-photo {
+    max-width: 100%;
+  }
+  /* Equipment row 5 cols too narrow — 2-up grid */
+  .wp-block-columns:has(> .wp-block-column:nth-child(5)) {
+    flex-wrap: wrap;
+  }
+  .wp-block-columns:has(> .wp-block-column:nth-child(5)) > .wp-block-column {
+    flex-basis: calc(50% - var(--wp--preset--spacing--m) / 2) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Tighten body type slightly so paragraphs don't feel oversized
+   * relative to the now-narrower viewport. */
+  body {
+    font-size: 16px;
+  }
+  /* Disclaimer banner: tighter padding on mobile */
+  .has-oxblood-background-color > .has-text-align-center {
+    font-size: 11px;
+    line-height: 1.4;
+  }
 }
 
 /* The figure caption stays clear of the treatment */

@@ -69,7 +69,7 @@
   <!-- /wp:separator -->
 
   <!-- wp:paragraph {"align":"center","fontSize":"meta","textColor":"bone-grain"} -->
-  <p class="has-text-align-center has-bone-grain-color has-text-color has-meta-font-size">© 2026 Mckenzie Valley Tree Service. local work. careful hands.</p>
+  <p class="has-text-align-center has-bone-grain-color has-text-color has-meta-font-size">© 2026 Mckenzie Valley Tree Service. Local work. Careful hands.</p>
   <!-- /wp:paragraph -->
 
 </footer>

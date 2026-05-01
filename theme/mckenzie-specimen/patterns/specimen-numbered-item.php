@@ -22,14 +22,14 @@
 
     <!-- wp:column {"width":"40%"} -->
     <div class="wp-block-column" style="flex-basis:40%">
-      <!-- wp:heading {"level":2,"fontSize":"display-m","style":{"typography":{"textTransform":"lowercase","lineHeight":"1.05"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|s"}}}} -->
-      <h2 class="wp-block-heading has-display-m-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--s);text-transform:lowercase;line-height:1.05">tree removal</h2>
+      <!-- wp:heading {"level":2,"fontSize":"display-m","style":{"typography":{"lineHeight":"1.05"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|s"}}}} -->
+      <h2 class="wp-block-heading has-display-m-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--s);line-height:1.05">Tree Removal</h2>
       <!-- /wp:heading -->
       <!-- wp:paragraph {"fontSize":"body-l"} -->
       <p class="has-body-l-font-size">Safe takedowns in tight spaces and near structures. We remove trees of all sizes, always with an eye on safety and your property.</p>
       <!-- /wp:paragraph -->
       <!-- wp:paragraph {"fontSize":"meta","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.12em"},"spacing":{"margin":{"top":"var:preset|spacing|s"}}},"textColor":"oxblood"} -->
-      <p class="has-oxblood-color has-text-color has-meta-font-size" style="margin-top:var(--wp--preset--spacing--s);text-transform:uppercase;letter-spacing:0.12em"><a href="#">learn more about tree removal →</a></p>
+      <p class="has-oxblood-color has-text-color has-meta-font-size" style="margin-top:var(--wp--preset--spacing--s);text-transform:uppercase;letter-spacing:0.12em"><a href="#">Learn more about tree removal →</a></p>
       <!-- /wp:paragraph -->
     </div>
     <!-- /wp:column -->
