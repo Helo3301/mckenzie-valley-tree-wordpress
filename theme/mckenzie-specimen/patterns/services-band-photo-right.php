@@ -21,8 +21,8 @@
         <!-- /wp:paragraph -->
         <!-- wp:group {"layout":{"type":"default"}} -->
         <div class="wp-block-group">
-          <!-- wp:heading {"level":2,"fontSize":"display-m","style":{"typography":{"textTransform":"lowercase","lineHeight":"1.05"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|s"}}}} -->
-          <h2 class="wp-block-heading has-display-m-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--s);text-transform:lowercase;line-height:1.05">tree removal</h2>
+          <!-- wp:heading {"level":2,"fontSize":"display-m","style":{"typography":{"lineHeight":"1.05"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|s"}}}} -->
+          <h2 class="wp-block-heading has-display-m-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--s);line-height:1.05">Tree Removal</h2>
           <!-- /wp:heading -->
           <!-- wp:paragraph {"fontSize":"body-l","style":{"spacing":{"margin":{"top":"0"}}}} -->
           <p class="has-body-l-font-size" style="margin-top:0">Safe takedowns in tight spaces and near structures. We do the planning so the tree comes down where we want it.</p>

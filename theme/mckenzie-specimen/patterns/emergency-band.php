@@ -17,8 +17,8 @@
       <!-- wp:paragraph {"fontSize":"meta","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.12em","fontWeight":"600"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|xs"}}}} -->
       <p class="has-meta-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--xs);text-transform:uppercase;letter-spacing:0.12em;font-weight:600">⚡ 24/7 storm response</p>
       <!-- /wp:paragraph -->
-      <!-- wp:heading {"level":3,"fontSize":"display-m","style":{"typography":{"textTransform":"lowercase","lineHeight":"1.05"},"spacing":{"margin":{"top":"0"}}}} -->
-      <h3 class="wp-block-heading has-display-m-font-size" style="margin-top:0;text-transform:lowercase;line-height:1.05">when the storm hits, call us. we're up and moving.</h3>
+      <!-- wp:heading {"level":3,"fontSize":"display-m","style":{"typography":{"lineHeight":"1.05"},"spacing":{"margin":{"top":"0"}}}} -->
+      <h3 class="wp-block-heading has-display-m-font-size" style="margin-top:0;line-height:1.05">When the storm hits, call us. We're up and moving.</h3>
       <!-- /wp:heading -->
     </div>
     <!-- /wp:column -->

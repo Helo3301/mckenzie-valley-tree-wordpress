@@ -10,8 +10,8 @@
 <!-- wp:group {"align":"wide","backgroundColor":"oxblood","textColor":"bone","style":{"spacing":{"padding":{"top":"var:preset|spacing|l","bottom":"var:preset|spacing|l","left":"var:preset|spacing|l","right":"var:preset|spacing|l"},"margin":{"top":"var:preset|spacing|m","bottom":"var:preset|spacing|m"}}},"layout":{"type":"constrained","contentSize":"640px"}} -->
 <div class="wp-block-group alignwide has-bone-color has-oxblood-background-color has-text-color has-background" style="margin-top:var(--wp--preset--spacing--m);margin-bottom:var(--wp--preset--spacing--m);padding-top:var(--wp--preset--spacing--l);padding-right:var(--wp--preset--spacing--l);padding-bottom:var(--wp--preset--spacing--l);padding-left:var(--wp--preset--spacing--l)">
 
-  <!-- wp:paragraph {"align":"center","fontSize":"display-m","style":{"typography":{"textTransform":"lowercase","lineHeight":"1.15","fontWeight":"700"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|m"}}},"fontFamily":"display"} -->
-  <p class="has-text-align-center has-display-font-family has-display-m-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--m);font-weight:700;line-height:1.15;text-transform:lowercase">"we treat your property like it's our own. that's how we work."</p>
+  <!-- wp:paragraph {"align":"center","fontSize":"display-m","style":{"typography":{"lineHeight":"1.15","fontWeight":"700"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|m"}}},"fontFamily":"display"} -->
+  <p class="has-text-align-center has-display-font-family has-display-m-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--m);font-weight:700;line-height:1.15">"We treat your property like it's our own. That's how we work."</p>
   <!-- /wp:paragraph -->
 
   <!-- wp:paragraph {"align":"center","fontSize":"meta","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.12em","fontWeight":"600"},"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
