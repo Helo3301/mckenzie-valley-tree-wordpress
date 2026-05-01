@@ -72,6 +72,37 @@ jobs:
           docker compose exec -T -u www-data wordpress /tmp/wp theme activate mckenzie-specimen
           docker compose exec -T -u www-data wordpress /tmp/wp eval 'wp_get_theme()->delete_pattern_cache();'
 
+      - name: Disable WP head leaks (REST/oEmbed/emoji)
+        # WP injects <link> tags pointing at the WP REST API and oEmbed
+        # endpoints, plus an inline emoji-detection script with a URL
+        # string. On a static export those references point at
+        # http://localhost:8001/... and trigger Chrome's Private
+        # Network Access warning when public visitors hit the page.
+        # Drop them via a tiny mu-plugin so the rendered HTML never
+        # includes them.
+        run: |
+          docker compose exec -T -u www-data wordpress bash -c '
+            mkdir -p /var/www/html/wp-content/mu-plugins
+            cat > /var/www/html/wp-content/mu-plugins/strip-leaks.php <<MUEOF
+          <?php
+          // Static-export hardening: remove head links/scripts that
+          // would otherwise reference the build-time origin.
+          remove_action("wp_head", "rest_output_link_wp_head");
+          remove_action("wp_head", "wp_oembed_add_discovery_links");
+          remove_action("wp_head", "wp_oembed_add_host_js");
+          remove_action("template_redirect", "rest_output_link_header", 11);
+          remove_action("wp_head", "wp_resource_hints", 2);
+          remove_action("wp_head", "rsd_link");
+          remove_action("wp_head", "wlwmanifest_link");
+          remove_action("wp_head", "feed_links_extra", 3);
+          remove_action("wp_head", "feed_links", 2);
+          remove_action("wp_head", "print_emoji_detection_script", 7);
+          remove_action("wp_print_styles", "print_emoji_styles");
+          add_filter("emoji_svg_url", "__return_false");
+          MUEOF
+            chown www-data:www-data /var/www/html/wp-content/mu-plugins/strip-leaks.php
+          '
+
       - name: Recreate the 10 pages from version-controlled sources
         run: |
           for f in docs/page-content/page-*.html docs/page-content/create-pages.sh; do
@@ -124,6 +155,22 @@ jobs:
                   -e "s|href=\"${PAGES_PREFIX}/mailto:|href=\"mailto:|g"
           fi
           [ -f _site/index.html ] && cp _site/index.html _site/404.html
+
+      - name: Defense-in-depth — strip any remaining localhost refs
+        # Belt-and-braces in case WP slips a localhost URL through
+        # despite the mu-plugin disabling head links.
+        run: |
+          find _site -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -print0 \
+            | xargs -0 sed -i \
+                -e 's|http://localhost:8001||g' \
+                -e 's|http:\\/\\/localhost:8001||g'
+          # Fail the build if anything still references localhost
+          if grep -r --include='*.html' --include='*.css' --include='*.js' \
+                  -l 'localhost:8001' _site 2>/dev/null; then
+            echo "FAIL: localhost:8001 references still present in static output"
+            exit 1
+          fi
+          echo "OK: no localhost:8001 references in _site"
 
       - name: Inventory
         run: |
