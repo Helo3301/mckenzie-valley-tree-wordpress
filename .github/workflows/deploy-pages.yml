@@ -1,0 +1,145 @@
+name: Build static site and deploy to GitHub Pages
+
+# This workflow does not consume any untrusted github.event.* inputs in
+# run: blocks (no issue/PR titles, comments, head_ref, etc.) — every
+# variable is either a literal, a step-output, or an env: value defined
+# below. Safe from workflow-injection per
+# https://github.blog/security/vulnerability-research/how-to-catch-github-actions-workflow-injections-before-attackers-do/
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    env:
+      # Where the project Pages site lives — used to prefix root-absolute
+      # paths in the static HTML so links resolve under the project URL.
+      # If you switch to a custom domain (CNAME), set PAGES_PREFIX="" .
+      PAGES_PREFIX: /mckenzie-valley-tree-wordpress
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Seed local .env
+        run: cp .env.example .env
+
+      - name: Start WordPress + MariaDB
+        run: |
+          docker compose up -d --build --wait
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8001/wp-login.php >/dev/null; then break; fi
+            sleep 2
+          done
+
+      - name: Install wp-cli inside the container
+        run: |
+          docker compose exec -T -u www-data wordpress bash -c '
+            curl -sL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp
+            chmod +x /tmp/wp
+            /tmp/wp --version
+          '
+
+      - name: Install WordPress core
+        run: |
+          docker compose exec -T -u www-data wordpress /tmp/wp core install \
+            --url=http://localhost:8001 \
+            --title="Mckenzie Valley Tree Service" \
+            --admin_user=ci-admin \
+            --admin_password="$(openssl rand -base64 18)" \
+            --admin_email=ci@example.com \
+            --skip-email
+          docker compose exec -T -u www-data wordpress /tmp/wp option update blogdescription \
+            "ISA-certified arborist · McKenzie Valley · 24/7 storm response"
+
+      - name: Activate Mckenzie Specimen theme
+        run: |
+          docker compose exec -T -u www-data wordpress /tmp/wp theme activate mckenzie-specimen
+          docker compose exec -T -u www-data wordpress /tmp/wp eval 'wp_get_theme()->delete_pattern_cache();'
+
+      - name: Recreate the 10 pages from version-controlled sources
+        run: |
+          for f in docs/page-content/page-*.html docs/page-content/create-pages.sh; do
+            docker compose cp "$f" "wordpress:/tmp/$(basename "$f")"
+          done
+          docker compose exec -T -u www-data wordpress bash /tmp/create-pages.sh
+
+      - name: Set pretty permalinks
+        run: |
+          docker compose exec -T -u www-data wordpress /tmp/wp rewrite structure '/%postname%/' --hard
+          docker compose exec -T -u www-data wordpress /tmp/wp cache flush
+
+      - name: Smoke-test the rendered site
+        run: |
+          for path in '' services about emergency contact services/tree-removal services/storm-cleanup; do
+            code=$(curl -sL -o /dev/null -w '%{http_code}' "http://localhost:8001/${path}")
+            echo "[$code] /${path}"
+            test "$code" = "200" || { echo "smoke test failed at /${path}"; exit 1; }
+          done
+
+      - name: Mirror the site as static HTML
+        run: |
+          mkdir -p _site
+          wget --mirror \
+               --convert-links \
+               --adjust-extension \
+               --page-requisites \
+               --no-host-directories \
+               --restrict-file-names=unix \
+               --no-verbose \
+               --domains=localhost \
+               --reject-regex='wp-(admin|login|json|cron|comments-post)' \
+               --directory-prefix=_site \
+               http://localhost:8001/ \
+            || echo "wget exited non-zero (rejected URLs are expected)"
+          rm -rf _site/wp-admin _site/wp-login.php _site/wp-json _site/xmlrpc.php
+
+      - name: Prefix root-absolute paths with PAGES_PREFIX
+        run: |
+          if [ -n "$PAGES_PREFIX" ]; then
+            find _site -type f \( -name '*.html' -o -name '*.css' \) -print0 \
+              | xargs -0 sed -i \
+                  -e "s|href=\"/|href=\"${PAGES_PREFIX}/|g" \
+                  -e "s|src=\"/|src=\"${PAGES_PREFIX}/|g" \
+                  -e "s|action=\"/|action=\"${PAGES_PREFIX}/|g" \
+                  -e "s|url(/|url(${PAGES_PREFIX}/|g"
+            find _site -type f -name '*.html' -print0 \
+              | xargs -0 sed -i \
+                  -e "s|href=\"${PAGES_PREFIX}/tel:|href=\"tel:|g" \
+                  -e "s|href=\"${PAGES_PREFIX}/mailto:|href=\"mailto:|g"
+          fi
+          [ -f _site/index.html ] && cp _site/index.html _site/404.html
+
+      - name: Inventory
+        run: |
+          echo "=== _site contents ==="
+          find _site -type f | sort | head -40
+          echo "=== total bytes: $(du -sh _site | cut -f1) ==="
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
