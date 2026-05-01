@@ -2,7 +2,10 @@ name: mckenzie-tree
 
 services:
   wordpress:
-    image: wordpress:6.7-apache
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.wordpress
+    image: mckenzie-tree-wordpress:local
     depends_on:
       db:
         condition: service_healthy
