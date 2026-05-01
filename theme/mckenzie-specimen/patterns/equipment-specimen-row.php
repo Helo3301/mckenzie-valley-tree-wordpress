@@ -28,8 +28,8 @@ $items = [
 
     <!-- wp:column -->
     <div class="wp-block-column">
-      <!-- wp:image {"sizeSlug":"medium","linkDestination":"none","className":"is-style-specimen"} -->
-      <figure class="wp-block-image size-medium is-style-specimen"><img src="<?php echo esc_url( get_theme_file_uri( $item['src'] ) ); ?>" alt="<?php echo esc_attr( $item['alt'] ); ?>"/></figure>
+      <!-- wp:image {"sizeSlug":"medium","linkDestination":"none","className":"is-style-specimen equipment-photo"} -->
+      <figure class="wp-block-image size-medium is-style-specimen equipment-photo"><img src="<?php echo esc_url( get_theme_file_uri( $item['src'] ) ); ?>" alt="<?php echo esc_attr( $item['alt'] ); ?>"/></figure>
       <!-- /wp:image -->
       <!-- wp:heading {"level":4,"fontSize":"display-s","style":{"typography":{"textTransform":"lowercase","lineHeight":"1.1"},"spacing":{"margin":{"top":"var:preset|spacing|s","bottom":"var:preset|spacing|xs"}}}} -->
       <h4 class="wp-block-heading has-display-s-font-size" style="margin-top:var(--wp--preset--spacing--s);margin-bottom:var(--wp--preset--spacing--xs);text-transform:lowercase;line-height:1.1"><?php echo esc_html( $item['label'] ); ?></h4>
