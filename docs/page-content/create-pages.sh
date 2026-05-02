@@ -51,7 +51,7 @@ $WP option update show_on_front 'page'
 $WP option update page_on_front "$HOME_ID"
 
 echo "=== Updating site title + tagline ==="
-$WP option update blogname "Mckenzie Valley Tree Service"
+$WP option update blogname "McKenzie Valley Tree Service"
 $WP option update blogdescription "ISA-certified arborist · McKenzie Valley · 24/7 storm response"
 
 echo "=== Pages now in DB ==="
