@@ -23,7 +23,7 @@
       <p class="has-oxblood-color has-text-color has-display-font-family has-display-s-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--xs);font-weight:700;line-height:1.0"><a href="tel:5415551847">541-555-1847</a></p>
       <!-- /wp:paragraph -->
       <!-- wp:paragraph {"fontSize":"body-s","style":{"spacing":{"margin":{"top":"0"}}}} -->
-      <p class="has-body-s-font-size" style="margin-top:0">matt@mckenzietrees.com</p>
+      <p class="has-body-s-font-size" style="margin-top:0"><a href="mailto:matt@mckenzietrees.com" style="color:inherit">matt@mckenzietrees.com</a></p>
       <!-- /wp:paragraph -->
     </div>
     <!-- /wp:column -->
@@ -69,7 +69,7 @@
   <!-- /wp:separator -->
 
   <!-- wp:paragraph {"align":"center","fontSize":"meta","textColor":"bone-grain"} -->
-  <p class="has-text-align-center has-bone-grain-color has-text-color has-meta-font-size">© 2026 Mckenzie Valley Tree Service. Local work. Careful hands.</p>
+  <p class="has-text-align-center has-bone-grain-color has-text-color has-meta-font-size">© 2026 McKenzie Valley Tree Service. Local work. Careful hands.</p>
   <!-- /wp:paragraph -->
 
 </footer>
