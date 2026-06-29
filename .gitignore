@@ -63,3 +63,7 @@ wp-config.php
 # but ignored defensively in case of mistakes
 wp_data/
 db_data/
+# Agent worktrees & scratch (never commit — surfaced as false "dirty" state)
+.claude/
+.worktrees/
+screenshots-upwork/
